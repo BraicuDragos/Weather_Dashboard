@@ -1,16 +1,34 @@
-# React + Vite
+# Weather Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React dashboard where you search for a place, choose the right one among places with the same name, and check its current weather and 7-day forecast.
 
-Currently, two official plugins are available:
+> Work in progress — full documentation will be added at the end of development.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Planned features
 
-## React Compiler
+- Search places by name and tell apart places with the same name (region, country, population)
+- Current temperature, "feels like", wind, precipitation and humidity
+- 7-day forecast with readable weather labels and icons
+- Favourite locations and the preferred temperature unit (°C or °F), saved in the browser
+- Loading skeletons, error messages with retry, and empty states
+- Responsive layout with light and dark themes
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech stack
 
-## Expanding the Oxlint configuration
+- [React](https://react.dev) with [Vite](https://vite.dev)
+- [React Router](https://reactrouter.com)
+- [Material UI](https://mui.com/material-ui/)
+- [Open-Meteo](https://open-meteo.com) Geocoding and Forecast APIs (no API key needed)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Getting started
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+## Project plan
+
+The full plan (idea, scope, user journey, structure, data model, wireframes, accessibility and testing plans) is in [docs/plan.md](docs/plan.md).

@@ -1,6 +1,9 @@
 import { Stack, Typography } from '@mui/material'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 function WeatherPage() {
+  useDocumentTitle('Weather')
+
   return (
     <Stack spacing={1}>
       <Typography variant="h1">Weather</Typography>

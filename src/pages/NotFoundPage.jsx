@@ -4,8 +4,11 @@ import ExploreOffIcon from '@mui/icons-material/ExploreOff'
 import SearchIcon from '@mui/icons-material/Search'
 import StarIcon from '@mui/icons-material/Star'
 import EmptyState from '../components/EmptyState'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 function NotFoundPage() {
+  useDocumentTitle('Page not found')
+
   return (
     <EmptyState
       icon={<ExploreOffIcon />}

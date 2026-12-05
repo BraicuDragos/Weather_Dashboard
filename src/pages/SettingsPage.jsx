@@ -56,7 +56,7 @@ function SettingsPage() {
               </RadioGroup>
             </FormControl>
           ) : (
-            <Skeleton variant="rounded" height={120} />
+            <Skeleton variant="rounded" height={120} role="status" aria-label="Loading theme options" />
           )}
         </CardContent>
       </Card>

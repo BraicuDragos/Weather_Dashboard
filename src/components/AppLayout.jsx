@@ -33,12 +33,18 @@ function AppLayout() {
 
       <AppBar position="sticky" elevation={0}>
         <Toolbar sx={{ gap: 1 }}>
-          <WbSunnyIcon aria-hidden="true" />
+          <WbSunnyIcon aria-hidden="true" sx={{ display: { xs: 'none', sm: 'block' } }} />
           <Typography
             component={RouterLink}
             to="/"
             variant="h6"
-            sx={{ flexGrow: 1, color: 'inherit', textDecoration: 'none', fontWeight: 700 }}
+            sx={{
+              flexGrow: 1,
+              color: 'inherit',
+              textDecoration: 'none',
+              fontWeight: 700,
+              fontSize: { xs: '1.125rem', sm: '1.25rem' },
+            }}
           >
             Weather Dashboard
           </Typography>

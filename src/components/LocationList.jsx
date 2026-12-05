@@ -27,7 +27,7 @@ function LocationList({ locations, onRemove }) {
               onRemove && (
                 <IconButton
                   edge="end"
-                  aria-label={`Remove ${location.name} from favourites`}
+                  aria-label={`Remove ${[location.name, formatRegion(location)].filter(Boolean).join(', ')} from favourites`}
                   onClick={() => onRemove(location.id)}
                 >
                   <DeleteIcon />

@@ -581,6 +581,16 @@ Each stage will be developed on its own branch and merged into `main` through a 
 
 No changes yet. Decisions that differ from this plan will be appended below with the date, the change and the reason.
 
+### 2026-12-05 — Stage 10: Skip invalid saved favourites
+- **Planned:** Favourites from storage that are not an array become `[]`.
+- **Changed to:** Each saved favourite must also have a text `id`, a text `name` and numeric coordinates; items that do not are skipped.
+- **Reason:** During the audit, a corrupted item such as `null` in local storage crashed every page that reads the favourites.
+
+### 2026-12-05 — Stage 10: Region in the remove button label
+- **Planned:** Remove buttons named with the place only, for example "Remove Sibiu from favourites".
+- **Changed to:** The label also includes the region and country, for example "Remove Paris, Texas, United States from favourites".
+- **Reason:** Two saved places with the same name had identical button names, so screen reader users could not tell them apart.
+
 ## 12. Completion evidence
 
 To be added at the end of development: desktop and mobile screenshots and a short comparison between this plan and the final result.

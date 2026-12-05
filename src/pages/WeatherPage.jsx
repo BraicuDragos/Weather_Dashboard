@@ -6,6 +6,7 @@ import ForecastList from '../components/ForecastList'
 import WeatherSkeleton from '../components/WeatherSkeleton'
 import ErrorState from '../components/ErrorState'
 import EmptyState from '../components/EmptyState'
+import FavouriteButton from '../components/FavouriteButton'
 import { useFetch } from '../hooks/useFetch'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 import { usePreferences } from '../hooks/usePreferences'
@@ -53,6 +54,7 @@ function WeatherPage() {
             {formatRegion(location) || formatCoordinates(location)}
           </Typography>
         </Box>
+        <FavouriteButton location={location} />
       </Stack>
 
       {loading && <WeatherSkeleton />}

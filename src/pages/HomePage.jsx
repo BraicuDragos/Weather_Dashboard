@@ -1,18 +1,21 @@
 import { useEffect } from 'react'
-import { useNavigate, useSearchParams } from 'react-router'
-import { Box, Stack, Typography } from '@mui/material'
+import { Link as RouterLink, useNavigate, useSearchParams } from 'react-router'
+import { Box, Chip, Stack, Typography } from '@mui/material'
+import StarIcon from '@mui/icons-material/Star'
 import TravelExploreIcon from '@mui/icons-material/TravelExplore'
 import SearchForm from '../components/SearchForm'
 import SearchResults from '../components/SearchResults'
 import EmptyState from '../components/EmptyState'
 import { useFetch } from '../hooks/useFetch'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
+import { usePreferences } from '../hooks/usePreferences'
 import { buildSearchUrl, toLocations } from '../api/openMeteo'
 import { createWeatherPath } from '../utils/location'
 
 function HomePage() {
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
+  const { favourites } = usePreferences()
 
   const query = (searchParams.get('q') ?? '').trim()
   const searchUrl = query.length >= 2 ? buildSearchUrl(query) : null
@@ -63,7 +66,20 @@ function HomePage() {
           icon={<TravelExploreIcon />}
           title="No location selected"
           description="Search for a place above to see its current conditions and a 7-day forecast."
-        />
+        >
+          {favourites.map((favourite) => (
+            <Chip
+              key={favourite.id}
+              component={RouterLink}
+              to={createWeatherPath(favourite)}
+              clickable
+              icon={<StarIcon />}
+              label={favourite.name}
+              color="secondary"
+              variant="outlined"
+            />
+          ))}
+        </EmptyState>
       )}
     </Stack>
   )

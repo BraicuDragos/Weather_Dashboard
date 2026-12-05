@@ -1,6 +1,7 @@
 import { Link as RouterLink } from 'react-router'
 import {
   Chip,
+  IconButton,
   List,
   ListItem,
   ListItemButton,
@@ -9,10 +10,11 @@ import {
   Paper,
 } from '@mui/material'
 import PlaceIcon from '@mui/icons-material/Place'
+import DeleteIcon from '@mui/icons-material/Delete'
 import { createWeatherPath } from '../utils/location'
 import { formatPopulation, formatRegion } from '../utils/format'
 
-function LocationList({ locations }) {
+function LocationList({ locations, onRemove }) {
   return (
     <Paper variant="outlined">
       <List disablePadding>
@@ -21,6 +23,17 @@ function LocationList({ locations }) {
             key={location.id}
             disablePadding
             divider={index < locations.length - 1}
+            secondaryAction={
+              onRemove && (
+                <IconButton
+                  edge="end"
+                  aria-label={`Remove ${location.name} from favourites`}
+                  onClick={() => onRemove(location.id)}
+                >
+                  <DeleteIcon />
+                </IconButton>
+              )
+            }
           >
             <ListItemButton component={RouterLink} to={createWeatherPath(location)}>
               <ListItemIcon>

@@ -2,6 +2,7 @@ import { Link as RouterLink, useParams, useSearchParams } from 'react-router'
 import { Box, Button, Stack, Typography } from '@mui/material'
 import LocationOffIcon from '@mui/icons-material/LocationOff'
 import CurrentWeatherCard from '../components/CurrentWeatherCard'
+import ForecastList from '../components/ForecastList'
 import WeatherSkeleton from '../components/WeatherSkeleton'
 import ErrorState from '../components/ErrorState'
 import EmptyState from '../components/EmptyState'
@@ -64,7 +65,12 @@ function WeatherPage() {
         />
       )}
 
-      {forecast && <CurrentWeatherCard current={forecast.current} units={forecast.units} />}
+      {forecast && (
+        <>
+          <CurrentWeatherCard current={forecast.current} units={forecast.units} />
+          <ForecastList days={forecast.daily} units={forecast.units} />
+        </>
+      )}
     </Stack>
   )
 }

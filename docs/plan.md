@@ -591,6 +591,11 @@ No changes yet. Decisions that differ from this plan will be appended below with
 - **Changed to:** The label also includes the region and country, for example "Remove Paris, Texas, United States from favourites".
 - **Reason:** Two saved places with the same name had identical button names, so screen reader users could not tell them apart.
 
+### 2026-12-05 — Stage 10: No sun icon in the app bar on phones
+- **Planned:** The mobile wireframe shows the sun icon next to the "Weather Dashboard" title in the app bar.
+- **Changed to:** Below 600 px the decorative sun icon is hidden and the title is slightly smaller (1.125rem instead of 1.25rem).
+- **Reason:** On a 320 px screen the title did not fit next to the three navigation icons and wrapped onto two lines.
+
 ## 12. Completion evidence
 
 To be added at the end of development: desktop and mobile screenshots and a short comparison between this plan and the final result.

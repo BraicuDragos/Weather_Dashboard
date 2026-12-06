@@ -13,7 +13,7 @@ Weather Dashboard shows a small set of useful measurements clearly and makes the
 - **Place search** with validation: 2 to 100 characters, with the message shown as text under the field. Escape clears the field.
 - **Duplicate names resolved:** every result shows its region, country, population and country code, and results with the same coordinates appear only once. When only one place matches, its forecast opens directly.
 - **Current conditions:**
-  - temperature, with the condition as text and as an icon (a moon replaces the sun on clear nights);
+  - temperature, with the condition as text and as an icon coloured by weather type (a moon replaces the sun on clear nights);
   - "feels like" temperature, wind speed and direction, precipitation and humidity;
   - the time of the last update, in the place's local time.
 - **7-day forecast:** condition, high and low temperature, precipitation, chance of precipitation and maximum wind for each day. The grid has 2, 3 or 4 columns depending on the screen, and all 7 days fit on one row on wide screens.
@@ -174,7 +174,7 @@ Request handling:
   - validation and network errors are shown as text, not only by colour.
 - **Weather icons** are hidden from screen readers, because the condition is always written next to them.
 - **Contrast:** the light and dark palettes meet WCAG AA contrast.
-- **Lighthouse:** the accessibility score is 100 on every page, in light and dark mode, on mobile and desktop. Checked on the production build on 2026-12-05.
+- **Lighthouse:** the accessibility score is 100 on every page, in light and dark mode, on mobile and desktop. Checked on the production build on 2026-12-06.
 
 ## Known limitations
 

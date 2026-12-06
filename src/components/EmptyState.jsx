@@ -3,7 +3,17 @@ import { Box, Stack, Typography } from '@mui/material'
 function EmptyState({ icon, title, description, titleComponent = 'h2', children }) {
   return (
     <Stack spacing={2} sx={{ alignItems: 'center', textAlign: 'center', py: { xs: 4, md: 6 }, px: 2 }}>
-      <Box aria-hidden="true" sx={{ color: 'primary.main', lineHeight: 0, '& svg': { fontSize: 56 } }}>
+      <Box
+        aria-hidden="true"
+        sx={{
+          color: 'primary.main',
+          lineHeight: 0,
+          p: 2,
+          borderRadius: '50%',
+          bgcolor: (theme) => theme.alpha(theme.palette.primary.main, 0.12),
+          '& svg': { fontSize: 48 },
+        }}
+      >
         {icon}
       </Box>
 

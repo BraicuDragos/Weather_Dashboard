@@ -84,7 +84,10 @@ function AppLayout() {
         <Outlet />
       </Container>
 
-      <Box component="footer" sx={{ py: 3, textAlign: 'center', color: 'text.secondary' }}>
+      <Box
+        component="footer"
+        sx={{ py: 3, textAlign: 'center', color: 'text.secondary', borderTop: 1, borderColor: 'divider' }}
+      >
         <Typography variant="body2">
           Weather data by{' '}
           <Link href="https://open-meteo.com/" target="_blank" rel="noreferrer">

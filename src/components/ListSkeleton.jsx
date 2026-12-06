@@ -1,8 +1,8 @@
-import { Paper, Skeleton, Stack } from '@mui/material'
+import { Card, Skeleton, Stack } from '@mui/material'
 
 function ListSkeleton({ rows = 4 }) {
   return (
-    <Paper variant="outlined" role="status" aria-label="Loading results" sx={{ p: 2 }}>
+    <Card role="status" aria-label="Loading results" sx={{ p: 2 }}>
       <Stack spacing={2}>
         {Array.from({ length: rows }, (_, index) => (
           <Stack key={index} spacing={0.5}>
@@ -11,7 +11,7 @@ function ListSkeleton({ rows = 4 }) {
           </Stack>
         ))}
       </Stack>
-    </Paper>
+    </Card>
   )
 }
 

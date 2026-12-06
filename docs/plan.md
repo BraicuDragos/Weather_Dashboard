@@ -598,4 +598,55 @@ No changes yet. Decisions that differ from this plan will be appended below with
 
 ## 12. Completion evidence
 
-To be added at the end of development: desktop and mobile screenshots and a short comparison between this plan and the final result.
+### Screenshots
+
+The screenshots were taken on 2026-12-06 with live Open-Meteo data, on a fresh clone of `main`: desktop at 1440 × 900 and mobile at 375 × 812.
+
+| Desktop | Mobile |
+|---|---|
+| <img src="screenshots/desktop-search.png" alt="Search results on desktop: ten places named Paris, each with its region, country, population and country code" width="560"> | <img src="screenshots/mobile-weather.png" alt="Weather on mobile: current conditions for Sibiu and daily forecast cards in two columns" width="240"> |
+| <img src="screenshots/desktop-weather.png" alt="Weather on desktop: current conditions for Sibiu and the 7-day forecast in one row" width="560"> | <img src="screenshots/mobile-favourites.png" alt="Favourites on mobile: Sibiu, Paris in France and Paris in Texas with remove buttons" width="240"> |
+| <img src="screenshots/desktop-weather-dark.png" alt="Weather in dark mode: the same Sibiu page with the dark colour scheme" width="560"> | |
+
+### Plan vs final result
+
+- **Must-have scope delivered in full:**
+  - search with duplicate names resolved by region, country, population and country code;
+  - current conditions (temperature, "feels like", wind speed and direction, precipitation and humidity);
+  - a 7-day forecast with condition, high, low, precipitation, chance of precipitation and maximum wind, with readable labels and icons for the WMO codes;
+  - favourites and the temperature unit saved in `localStorage`;
+  - skeleton, error with Retry, empty and no-location states;
+  - a layout that works from 320 px, and a not found page.
+- **All four optional features implemented:**
+  - theme choice in Settings (system, light or dark);
+  - Escape clears the search field;
+  - a single search result opens its forecast directly;
+  - the browser tab title follows the page and the place.
+- **Structure as planned:**
+  - the 5 routes, the 14 reusable components, the 4 custom Hooks, `PreferencesContext` and the data model from sections 4 and 5 match the final code;
+  - the folder structure also matches; the only new folder is `docs/screenshots/`.
+- **Three decisions changed**, all during the stage 10 audit and recorded in section 11:
+  - saved favourites are now checked item by item;
+  - remove buttons include the region and country in their names;
+  - the app bar hides its sun icon on phones.
+- **Still out of scope:**
+  - hourly forecast, maps, geolocation, air quality and alerts;
+  - other data providers, accounts and translations;
+  - request caching and automated tests.
+
+  The README lists these together with the other known limitations.
+- **Testing:**
+  - all 17 manual tests from section 9 were run in Chrome during stages 06–10 and passed;
+  - the pure helpers were checked with temporary Node scripts;
+  - the browser console showed no React warnings or errors, except the network errors caused on purpose in the offline tests.
+- **Accessibility:**
+  - the target was a Lighthouse accessibility score of at least 95;
+  - the production build scores 100 on all 8 page states in light and dark mode, on mobile and on desktop (32 runs with Lighthouse 12.8.2 on 2026-12-06). The page states are search, results, no results, weather, invalid location, favourites, settings and not found;
+  - the whole app works with the keyboard only, and there is no horizontal scrolling down to 320 px.
+- **Final repository check on 2026-12-06**, on a fresh clone of `main`:
+  - the clone contains only project files;
+  - `npm install` reported 0 vulnerabilities;
+  - `npm run lint` reported 0 warnings and 0 errors;
+  - `npm run build` finished without warnings;
+  - the app runs with `npm run dev`;
+  - `npm run preview` opens `/weather/...`, `/favourites`, `/settings` and unknown addresses directly.

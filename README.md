@@ -33,6 +33,14 @@ Weather Dashboard shows a small set of useful measurements clearly and makes the
 - **Tab title** that follows the current page and place, for example "Sibiu | Weather Dashboard".
 - **Responsive layout** from 320 px phones to wide screens, with light and dark colour schemes.
 
+## Screenshots
+
+| Desktop | Mobile |
+|---|---|
+| <img src="docs/screenshots/desktop-weather.png" alt="Weather page for Sibiu on a desktop screen: current conditions card and seven daily forecast cards in one row" width="560"> | <img src="docs/screenshots/mobile-weather.png" alt="Weather page for Sibiu on a 375 px phone: current conditions card and daily forecast cards in two columns" width="240"> |
+
+More screenshots, including the search results, the dark theme and the Favourites page, are in [docs/plan.md](docs/plan.md#12-completion-evidence).
+
 ## Tech stack
 
 | Technology | Version | Used for |
@@ -120,6 +128,7 @@ src/
 
 Outside `src/`:
 - `docs/plan.md` holds the project plan.
+- `docs/screenshots/` holds the desktop and mobile screenshots.
 - `public/favicon.svg` is the app icon.
 
 ## How it works

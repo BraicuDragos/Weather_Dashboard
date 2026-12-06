@@ -1,5 +1,6 @@
 import { Link as RouterLink } from 'react-router'
 import {
+  Card,
   Chip,
   IconButton,
   List,
@@ -7,7 +8,6 @@ import {
   ListItemButton,
   ListItemIcon,
   ListItemText,
-  Paper,
 } from '@mui/material'
 import PlaceIcon from '@mui/icons-material/Place'
 import DeleteIcon from '@mui/icons-material/Delete'
@@ -16,7 +16,7 @@ import { formatPopulation, formatRegion } from '../utils/format'
 
 function LocationList({ locations, onRemove }) {
   return (
-    <Paper variant="outlined">
+    <Card>
       <List disablePadding>
         {locations.map((location, index) => (
           <ListItem
@@ -52,7 +52,7 @@ function LocationList({ locations, onRemove }) {
           </ListItem>
         ))}
       </List>
-    </Paper>
+    </Card>
   )
 }
 

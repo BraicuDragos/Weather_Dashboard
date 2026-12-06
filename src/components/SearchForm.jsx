@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Box, Button, TextField } from '@mui/material'
+import { Button, Card, TextField } from '@mui/material'
 import SearchIcon from '@mui/icons-material/Search'
 
 function validateQuery(value) {
@@ -46,7 +46,7 @@ function SearchForm({ initialQuery = '', onSearch }) {
   }
 
   return (
-    <Box
+    <Card
       component="form"
       role="search"
       noValidate
@@ -56,6 +56,7 @@ function SearchForm({ initialQuery = '', onSearch }) {
         flexDirection: { xs: 'column', sm: 'row' },
         alignItems: { sm: 'flex-start' },
         gap: 1.5,
+        p: { xs: 2, sm: 3 },
       }}
     >
       <TextField
@@ -77,7 +78,7 @@ function SearchForm({ initialQuery = '', onSearch }) {
       >
         Search
       </Button>
-    </Box>
+    </Card>
   )
 }
 

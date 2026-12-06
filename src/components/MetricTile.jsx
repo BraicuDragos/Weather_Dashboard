@@ -8,7 +8,16 @@ function MetricTile({ icon, label, value }) {
         spacing={{ xs: 1, sm: 1.5 }}
         sx={{ alignItems: { xs: 'flex-start', sm: 'center' } }}
       >
-        <Box aria-hidden="true" sx={{ display: 'flex', color: 'primary.main' }}>
+        <Box
+          aria-hidden="true"
+          sx={{
+            display: 'flex',
+            p: 1,
+            borderRadius: 2,
+            color: 'primary.main',
+            bgcolor: (theme) => theme.alpha(theme.palette.primary.main, 0.12),
+          }}
+        >
           {icon}
         </Box>
         <Box>

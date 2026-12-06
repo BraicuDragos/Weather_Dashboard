@@ -596,6 +596,17 @@ No changes yet. Decisions that differ from this plan will be appended below with
 - **Changed to:** Below 600 px the decorative sun icon is hidden and the title is slightly smaller (1.125rem instead of 1.25rem).
 - **Reason:** On a 320 px screen the title did not fit next to the three navigation icons and wrapped onto two lines.
 
+### 2026-12-06 — After stage 12: Coloured weather icons and a more polished theme
+- **Planned:** Weather icons use the amber accent, like the favourites (section 7, Theme), and the cards keep the default Material UI look.
+- **Changed to:**
+  - every weather type has its own icon colour: amber sun, indigo moon, grey clouds and fog, blue drizzle and rain, cyan snow and violet thunderstorms;
+  - fog and clear nights use clearer icons;
+  - the theme adds a gradient to the light app bar, bordered cards with a soft shadow and flat buttons;
+  - the current conditions card has a light primary tint, today's forecast card has a primary outline and the search form sits on a card;
+  - metric and empty state icons sit on tinted backgrounds;
+  - the dark error colour is lighter, so validation messages on the search card keep enough contrast.
+- **Reason:** Requested by Dragoș after the final review: with every icon in amber the conditions were hard to tell apart at a glance, and the interface looked too plain.
+
 ## 12. Completion evidence
 
 ### Screenshots
@@ -650,3 +661,12 @@ The screenshots were taken on 2026-12-06 with live Open-Meteo data, on a fresh c
   - `npm run build` finished without warnings;
   - the app runs with `npm run dev`;
   - `npm run preview` opens `/weather/...`, `/favourites`, `/settings` and unknown addresses directly.
+
+### Update after the design refresh (2026-12-06)
+
+- After the comparison above, the weather icons got their own colours and the theme became more polished (see the last entry in section 11).
+- The screenshots above were retaken on the development server after this change.
+- The checks were run again on the production build:
+  - `npm run lint` reported 0 warnings and 0 errors, and `npm run build` finished without warnings;
+  - the Lighthouse accessibility score is still 100 on all 32 runs;
+  - the accessibility audit from stage 10 still passes: headings, landmarks, contrast, keyboard use, responsive layout from 320 px and offline recovery.

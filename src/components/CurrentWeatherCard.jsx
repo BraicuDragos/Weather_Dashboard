@@ -18,7 +18,14 @@ function CurrentWeatherCard({ current, units }) {
   const { label } = getWeatherInfo(current.weatherCode)
 
   return (
-    <Card component="section" aria-labelledby="current-heading">
+    <Card
+      component="section"
+      aria-labelledby="current-heading"
+      sx={{
+        backgroundImage: (theme) =>
+          `linear-gradient(135deg, ${theme.alpha(theme.palette.primary.main, 0.14)} 0%, transparent 65%)`,
+      }}
+    >
       <CardContent sx={{ p: { xs: 2, md: 3 } }}>
         <Grid container spacing={3} sx={{ alignItems: 'center' }}>
           <Grid size={{ xs: 12, md: 5 }}>
@@ -33,7 +40,7 @@ function CurrentWeatherCard({ current, units }) {
               <WeatherIcon
                 code={current.weatherCode}
                 isDay={current.isDay}
-                sx={{ fontSize: 72, color: 'secondary.main' }}
+                sx={{ fontSize: 72 }}
               />
               <Box>
                 <Typography
